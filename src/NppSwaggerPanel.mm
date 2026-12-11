@@ -193,13 +193,19 @@ static void refreshPanel()
     else renderNow();
 }
 
+#ifndef SWAGGER_PANEL_VERSION_STR
+#define SWAGGER_PANEL_VERSION_STR "dev"
+#endif
+
 static void showAbout()
 {
     NSAlert *a = [[NSAlert alloc] init];
     a.messageText = @"Swagger Panel";
     a.informativeText = @"Shows the current Swagger 2.0 / OpenAPI 3.x file (YAML or JSON) "
                         @"as interactive Swagger UI in a side panel.\n\n"
-                        @"Toggle: Ctrl+Alt+Shift+W";
+                        @"Toggle: Ctrl+Alt+Shift+W\n\n"
+                        @"ver. " SWAGGER_PANEL_VERSION_STR "\n"
+                        @"By chandu5884 (Swagger UI by SmartBear, js-yaml by nodeca).";
     [a runModal];
 }
 

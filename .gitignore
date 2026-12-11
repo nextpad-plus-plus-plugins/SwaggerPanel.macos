@@ -1,2 +1,4 @@
 build/
+build-rel/
+dist/
 .DS_Store
